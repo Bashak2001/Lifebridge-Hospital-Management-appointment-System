@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS | Hospital Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">Lifebridge Hospital<span>+</span></h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+           <button class="nav-btn active" data-page="dashboard" data-roles="Admin,Doctor,Receptionist">Dashboard</button>
+
+           <button class="nav-btn" data-page="patients" data-roles="Admin,Doctor,Receptionist">Patients</button>
+
+           <button class="nav-btn" data-page="doctors" data-roles="Admin,Doctor,Receptionist">Doctors</button>
+
+           <button class="nav-btn" data-page="appointments" data-roles="Admin,Doctor,Receptionist">Appointments</button>
+           <button class="nav-btn" data-page="appointment-requests" data-roles="Admin,Receptionist">
+              Appointment Requests
+           </button>
+
+           <button class="nav-btn" data-page="users" data-roles="Admin">User Management</button>
+           <button class="nav-btn" data-page="doctor-duty" data-roles="Admin">
+              Doctor Duty Schedule
+           </button>
+
+           <button class="nav-btn" data-page="contact-messages" data-roles="Admin">
+              Contact Messages
+           </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Hospital Management System</p>
+
+            <button id="logout-btn" class="nav-btn">
+            Logout
+           </button>
+        </div> 
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="greeting">Welcome back!</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="admin-badge">Admin</div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard-page" class="page">
+            <div class="welcome-card">
+                <div>
+                    <p>HOSPITAL OVERVIEW</p>
+                    <h2>Manage your hospital easily.</h2>
+                    <p>Patients, doctors and appointments in one place.</p>
+                </div>
+            </div>
+
+           <div class="stats-grid">
+    <div class="stat-card">
+        <p>Total Patients</p>
+        <h2 id="patient-count">0</h2>
+        <span>Registered patients</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Doctors</p>
+        <h2 id="doctor-count">0</h2>
+        <span>Available in the system</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Appointments</p>
+        <h2 id="appointment-count">0</h2>
+        <span>Appointments created</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Booked Appointments</p>
+        <h2 id="booked-count">0</h2>
+        <span>Waiting appointments</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed Appointments</p>
+        <h2 id="completed-count">0</h2>
+        <span>Finished appointments</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Cancelled Appointments</p>
+        <h2 id="cancelled-count">0</h2>
+        <span>Cancelled appointments</span>
+    </div>
+</div>
+            <div class="panel">
+                <div class="panel-heading">
+                    <div class="panel">
+    <h2>Monthly Appointment Report</h2>
+
+    <div id="monthly-report">
+        Loading monthly report...
+    </div>
+</div>
+                    <h2>Recent Appointments</h2>
+                    <button class="primary-btn" data-page="appointments">
+                        + New Appointment
+                    </button>
+                </div>
+                <div class="appointment-filters">
+
+                    <input
+                        type="text"
+                        id="dashboard-search"
+                        placeholder="Search patient or doctor..."
+                    >
+
+                    <input
+                        type="date"
+                        id="dashboard-date-filter"
+                    >
+
+                    <select id="dashboard-status-filter">
+                        <option value="">All Status</option>
+                        <option value="Booked">Booked</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-appointments">
+                            <tr>
+                                <td colspan="6">Loading appointments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patients -->
+        <section id="patients-page" class="page hidden">
+            <div class="panel">
+                <h2>Patient Registration</h2>
+
+                <form id="patient-form" data-roles="Admin,Receptionist">
+                               <label for="patient-name">Patient Name</label>
+                               <input
+                               id="patient-name"
+                               name="name"
+                               placeholder="Enter patient name"
+                               required
+                              >
+
+                    <label for="patient-phone">Phone Number</label>
+                    <input
+                        id="patient-phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                    <button class="primary-btn" type="submit">
+                        Register Patient
+                    </button>
+                </form>
+
+                <p id="patient-message" class="message"></p>
+
+                <h2 class="section-subtitle">Registered Patients</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-list">
+                            <tr>
+                                <td colspan="2">No patients registered.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors -->
+        <section id="doctors-page" class="page hidden">
+            <div class="panel">
+                <h2>Doctor Registration</h2>
+
+                <form id="doctor-form" data-roles="Admin">
+                    <label for="doctor-name">Doctor Name</label>
+                    <input
+                        id="doctor-name"
+                        name="name"
+                        placeholder="Enter doctor name"
+                        required
+                    >
+
+                    <label for="doctor-specialization">Specialization</label>
+                    <input
+                        id="doctor-specialization"
+                        name="specialization"
+                        placeholder="e.g. Cardiologist"
+                        required
+                    >
+
+                    <label for="doctor-phone">Phone Number</label>
+                    <input
+                        id="doctor-phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                    <button class="primary-btn" type="submit">
+                        Register Doctor
+                    </button>
+                </form>
+
+                <p id="doctor-message" class="message"></p>
+
+                <h2 class="section-subtitle">Registered Doctors</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Specialization</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctor-list">
+                            <tr>
+                                <td colspan="3">No doctors registered yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments -->
+        <section id="appointments-page" class="page hidden">
+            <div class="panel">
+                <h2>Book an Appointment</h2>
+
+                <form id="appointment-form" data-roles="Admin,Receptionist">
+                    <label for="appointment-patient">Patient Name</label>
+                    <select id="appointment-patient" name="patient" required>
+                        <option value="">Select a patient</option>
+                    </select>
+
+                    <label for="appointment-doctor">Doctor Name</label>
+                    <select id="appointment-doctor" name="doctor" required>
+                        <option value="">Select a doctor</option>
+                    </select>
+
+                    <label for="appointment-date">Appointment Date</label>
+                    <input
+                        id="appointment-date"
+                        name="date"
+                        type="date"
+                        required
+                    >
+
+                    <label for="appointment-time">Appointment Time</label>
+                    <input
+                        id="appointment-time"
+                        name="time"
+                        type="time"
+                        required
+                    >
+
+                    <label for="appointment-reason">Reason for Visit</label>
+                    <input
+                        id="appointment-reason"
+                        name="reason"
+                        placeholder="Enter reason for visit"
+                    >
+
+                    <button class="primary-btn" type="submit">
+                        Book Appointment
+                    </button>
+                </form>
+
+                <p id="appointment-message" class="message"></p>
+
+                <div class="table-wrap">
+                    <h2>Appointment List</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointment-list">
+                            <tr>
+                                <td colspan="7">Loading appointments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Requests -->
+        <section id="appointment-requests-page" class="page hidden">
+            <div class="panel">
+
+                <h2>Appointment Requests</h2>
+
+            <div class="table-wrap">
+               <table>
+                 <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Name</th>
+                        <th>Phone</th>
+                        <th>Preferred Doctor</th>
+                        <th>Preferred Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointment-request-list">
+                    <tr>
+                        <td colspan="7">Loading requests...</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+
+            </div>
+        </section>
+
+
+        <!-- Contact Messages Page -->
+        <section id="contact-messages-page" class="page hidden">
+
+           <div class="panel">
+
+              <h2>Contact Messages</h2>
+
+
+            <!-- Contact Messages Search & Filter -->
+
+            <div class="search-filter-container">
+
+              <input
+                  type="text"
+                  id="contact-message-search"
+                  placeholder="Search by name, email or subject..."
+                >
+
+                <input
+                    type="date"
+                    id="contact-message-date"
+                >
+
+              <button type="button" id="contact-message-reset">
+                  Reset
+              </button>
+
+            </div>
+
+
+              <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                         <th>ID</th>
+                         <th>Name</th>
+                         <th>Email</th>
+                         <th>Subject</th>
+                         <th>Message</th>
+                         <th>Date</th>
+                         <th>Actions</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="contact-message-list">
+                       <tr>
+                          <td colspan="7">Loading messages...</td>
+                       </tr>
+                    </tbody>
+
+                  </table>
+               </div>
+
+            </div>
+
+        </section>
+
+        <!-- User Management -->
+        <section id="users-page" class="page hidden">
+            <div class="panel">
+                <h2>User Management</h2>
+
+                <h3>Create New User</h3>
+
+                <form id="user-form">
+
+                    <label for="user-full-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="user-full-name"
+                        placeholder="Enter full name"
+                        required
+                    >
+
+                    <label for="user-username">Username</label>
+                    <input
+                        type="text"
+                        id="user-username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                    <label for="user-password">Password</label>
+                    <input
+                        type="password"
+                        id="user-password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <label for="user-role">Role</label>
+                    <select id="user-role" required>
+                        <option value="">Select Role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Receptionist">Receptionist</option>
+                    </select>
+
+                    <div id="doctor-select-container" class="hidden">
+                        <label for="user-doctor-id">Select Doctor</label>
+                        <select id="user-doctor-id">
+                            <option value="">Select Doctor</option>
+                        </select>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Create User
+                    </button>
+
+                </form>
+
+                <p id="user-message" class="message"></p>
+
+                <div class="table-wrap">
+                    <h3>User List</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="user-list">
+                            <tr>
+                                <td colspan="5">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+       
+        
+<!-- Doctor Duty Schedule -->
+<section id="doctor-duty-page" class="page hidden">
+    <div class="panel">
+
+        <h2>Doctor Duty Schedule</h2>
+
+        <h3>Add Doctor Duty</h3>
+
+        <form id="doctor-duty-form">
+
+            <label for="duty-doctor">Select Doctor</label>
+            <select id="duty-doctor" required>
+                <option value="">Select Doctor</option>
+            </select>
+
+            <label for="duty-date">Duty Date</label>
+            <input
+                type="date"
+                id="duty-date"
+                required
+            >
+
+            <label for="duty-status">Duty Status</label>
+            <select id="duty-status" required>
+                <option value="On Duty">On Duty</option>
+                <option value="Off Duty">Off Duty</option>
+            </select>
+
+            <button class="primary-btn" type="submit">
+                Add Duty Schedule
+            </button>
+
+        </form>
+
+        <p id="duty-message" class="message"></p>
+
+        <div class="table-wrap">
+            <h3>Doctor Duty List</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Duty Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="duty-list">
+                    <tr>
+                        <td colspan="6">Loading duty schedules...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+   
+
+        <footer>
+            <p>Lifebridge Hospital | Your Health, Our Priority</p>
+            <p id="server-status">Checking backend connection...</p>
+        </footer>
+
+    </main>
+
+    <!-- Edit Appointment Popup -->
+    <div id="edit-modal" class="modal" hidden>
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Edit Appointment</h2>
+                    <p>Update the appointment details below.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-edit-modal"
+                    class="close-modal"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form id="edit-appointment-form">
+                <label for="edit-patient">Patient Name</label>
+                <input type="text" id="edit-patient" required>
+
+                <label for="edit-doctor">Doctor Name</label>
+                <input type="text" id="edit-doctor" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="edit-date">Appointment Date</label>
+                        <input type="date" id="edit-date" required>
+                    </div>
+
+                    <div>
+                        <label for="edit-time">Appointment Time</label>
+                        <input type="time" id="edit-time">
+                    </div>
+                </div>
+
+                <label for="edit-reason">Reason</label>
+                <textarea id="edit-reason" rows="3"></textarea>
+
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        id="cancel-edit"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Update Appointment
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

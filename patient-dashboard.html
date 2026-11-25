@@ -1,0 +1,1597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Lifebridge Hospital</title>
+
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #263445;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(110deg, #102a43, #164e63);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 18px rgba(16,42,67,0.15);
+}
+
+header h2 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.logout-btn {
+    background: #ef5350;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.logout-btn:hover {
+    background: #d93636;
+    transform: translateY(-2px);
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1300px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* Welcome Banner */
+
+.welcome {
+    background: linear-gradient(120deg, #102a43, #087e8b);
+    color: white;
+    padding: 38px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(16,42,67,0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #d7f3f2;
+    font-size: 15px;
+}
+
+/* Dashboard Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 17px;
+    border: 1px solid #e5edf4;
+    box-shadow: 0 5px 18px rgba(16,42,67,0.05);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(16,42,67,0.10);
+}
+
+.card h3 {
+    color: #123b59;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e8eef3;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+#book-appointment-card {
+    cursor: pointer;
+    border-left: 4px solid #0d9488;
+}
+
+#book-appointment-card:hover {
+    border-left-color: #123b59;
+}
+
+#my-appointments-card,
+#my-bills-card,
+#payment-history-card,
+.cards > .card:nth-child(4) {
+    grid-column: 1 / -1;
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+th {
+    background: #123b59;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e8eef3;
+    color: #475569;
+    background: white;
+}
+
+tbody tr:hover td {
+    background: #f0fafa;
+}
+
+/* Prescription Cards */
+
+#patient-prescriptions-list > div {
+    background: #f8fbfd;
+    border: 1px solid #e1ebf2 !important;
+    border-left: 4px solid #0d9488 !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    border-radius: 12px !important;
+}
+
+#patient-prescriptions-list p {
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+/* Main Sections */
+
+.section {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 18px;
+    border: 1px solid #e5edf4;
+    box-shadow: 0 5px 20px rgba(16,42,67,0.05);
+}
+
+.section h2 {
+    color: #123b59;
+    font-size: 23px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e5f1f2;
+}
+
+.section > p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* Profile Details */
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.profile-details p {
+    background: #f5f9fc;
+    border: 1px solid #e6edf3;
+    padding: 19px;
+    border-radius: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    color: #475569;
+}
+
+.profile-details strong {
+    color: #123b59;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-family: inherit;
+}
+
+#edit-profile-btn,
+#profile-update-form button[type="submit"],
+#patient-booking-form button[type="submit"] {
+    background: linear-gradient(110deg, #123b59, #087e8b);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#edit-profile-btn:hover,
+#profile-update-form button[type="submit"]:hover,
+#patient-booking-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8,126,139,0.22);
+}
+
+#cancel-edit-btn {
+    background: #e8eef4;
+    color: #344054;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 9px;
+    margin-left: 8px;
+}
+
+#cancel-edit-btn:hover {
+    background: #d7e2ec;
+}
+
+/* Print Invoice Button */
+
+#patient-bills-list button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#patient-bills-list button:hover {
+    background: #075e68;
+}
+
+/* Forms */
+
+#edit-profile-form {
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e1eaf1;
+}
+
+#edit-profile-form h3 {
+    color: #123b59;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+label {
+    display: block;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d6e0e9;
+    border-radius: 9px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #344054;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+}
+
+/* Messages */
+
+#booking-message,
+#profile-update-message,
+#patient-bills-message,
+#patient-appointments-message,
+#patient-payment-history-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 650px) {
+    header {
+        padding: 17px 20px;
+    }
+
+    header h2 {
+        font-size: 19px;
+    }
+
+    .container {
+        margin: 22px auto;
+        padding: 0 15px;
+    }
+
+    .welcome {
+        padding: 25px 21px;
+        border-radius: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #my-appointments-card,
+    #my-bills-card,
+    #payment-history-card,
+    .cards > .card:nth-child(4) {
+        grid-column: auto;
+    }
+
+    .card,
+    .section {
+        padding: 20px;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    #edit-profile-form {
+        padding: 18px;
+    }
+
+    #cancel-edit-btn {
+        margin: 10px 0 0;
+    }
+}
+
+
+/* Appointment & Bill Status Badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-booked {
+    background: #e0efff;
+    color: #1763a6;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-partial {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.status-unpaid {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Premium Welcome Section */
+
+.welcome {
+    background: linear-gradient(120deg, #123b63, #087f8c);
+    color: white;
+    padding: 35px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(18, 59, 99, 0.18);
+    overflow: hidden;
+}
+
+.welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: rgba(255,255,255,0.15);
+    padding: 7px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    color: white;
+    font-size: 30px;
+    margin: 5px 0 8px;
+}
+
+.welcome h1 span {
+    color: #a5f3fc;
+}
+
+.welcome p {
+    color: #e0f2fe;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.welcome-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #e0f2fe;
+}
+
+.welcome-icon {
+    font-size: 75px;
+    background: rgba(255,255,255,0.13);
+    width: 115px;
+    height: 115px;
+    min-width: 115px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 650px) {
+    .welcome {
+        padding: 25px 20px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        font-size: 40px;
+    }
+
+    .welcome-note {
+        font-size: 12px;
+    }
+}
+
+/* Premium Patient Profile */
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.profile-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    transition: 0.25s ease;
+}
+
+.profile-info-item:hover {
+    background: #effbfc;
+    border-color: #99dce2;
+    transform: translateY(-2px);
+}
+
+.profile-info-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2fe;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.profile-info-item small {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-info-item p {
+    color: #123b63;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Lifebridge Hospital</h2>
+        <button class="logout-btn" id="logout-btn">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <span class="welcome-label">PATIENT PORTAL</span>
+
+                    <h1>
+                        Welcome Back, 
+                        <span id="patient-name">Patient</span>!
+                    </h1>
+
+                    <p>Your Health, Our Priority</p>
+
+                    <div class="welcome-note">
+                        <span>💙</span>
+                        <span>Manage your healthcare journey with Lifebridge Hospital.</span>
+                    </div>
+                </div>
+
+                <div class="welcome-icon">
+                    🏥
+                </div>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>👤 My Profile</h3>
+                <p>View and manage your personal information.</p>
+            </div>
+
+            <div class="card" id="book-appointment-card">
+                <h3>📅 Book Appointment</h3>
+                <p>Request a new appointment with a doctor.</p>
+            </div>
+
+           
+            <div class="card" id="my-appointments-card">
+                <h3>🩺 My Appointments</h3>
+                <p>View your upcoming and previous appointments.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-appointments-list">
+                            <tr>
+                                <td colspan="5">Loading appointments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="patient-appointments-message"></p>
+            </div>
+
+
+           
+            <div class="card">
+                <h3>💊 My Prescriptions</h3>
+
+                <div id="patient-prescriptions-list">
+                    <p>Loading prescriptions...</p>
+                </div>
+
+            </div>    
+
+                <!-- My Bills -->
+                <div class="card" id="my-bills-card">
+                    <h3>🧾 My Bills</h3>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bill Number</th>
+                                    <th>Bill Date</th>
+                                    <th>Total</th>
+                                    <th>Paid</th>
+                                    <th>Due</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="patient-bills-list">
+                                <tr>
+                                    <td colspan="7">Loading bills...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="patient-bills-message"></p>
+                </div>
+
+
+                <!-- Payment History -->
+                <div class="card" id="payment-history-card">
+                    <h3>💳 Payment History</h3>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment Date</th>
+                                    <th>Bill Number</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Reference</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="patient-payment-history-list">
+                                <tr>
+                                    <td colspan="5">Loading payment history...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="patient-payment-history-message"></p>
+                </div>
+
+
+
+            </div>
+
+
+        </div>
+
+        <section class="section" id="booking-section" style="display: none;">
+            <h2>Book Your Appointment</h2>
+
+            <p>Choose your preferred doctor and appointment date.</p>
+            <form id="patient-booking-form">
+
+                <label>Select Department</label>
+                <select id="booking-department" required>
+                    <option value="">Choose Department</option>
+                </select>
+
+                <label>Select Doctor</label>
+                <select id="booking-doctor" required>
+                    <option value="">Choose Doctor</option>
+                </select>
+
+                <label>Select Appointment Date</label>
+                <input
+                    type="date"
+                    id="booking-date"
+                    required
+                >
+
+                <label>Select Appointment Time</label>
+                <select id="booking-time" required>
+                    <option value="">Choose Time</option>
+                    <option value="09:00">09:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">01:00 PM</option>
+                    <option value="14:00">02:00 PM</option>
+                    <option value="15:00">03:00 PM</option>
+                    <option value="16:00">04:00 PM</option>
+                    <option value="17:00">05:00 PM</option>
+                </select>
+
+                <label>Reason for Appointment</label>
+                <textarea
+                    id="booking-reason"
+                    placeholder="Write your reason for appointment"
+                    rows="3"
+                ></textarea>
+
+                <button type="submit">Confirm Appointment</button>
+
+                <p id="booking-message"></p>
+            </form>
+
+        </section>
+    
+        <section class="section" id="profile-section">
+            <h2>My Profile</h2>
+
+            <div class="profile-details">
+
+                <div class="profile-info-item">
+                    <span class="profile-info-icon">👤</span>
+                    <div>
+                        <small>Full Name</small>
+                        <p id="profile-name">Loading...</p>
+                    </div>
+                </div>
+
+            <div class="profile-info-item">
+                <span class="profile-info-icon">🆔</span>
+            <div>
+                <small>Patient ID</small>
+                <p id="profile-id">Loading...</p>
+            </div>
+         </div>
+
+        <div class="profile-info-item">
+            <span class="profile-info-icon">🎂</span>
+            <div>
+                <small>Age</small>
+                <p id="profile-age">Loading...</p>
+            </div>
+        </div>
+
+        <div class="profile-info-item">
+            <span class="profile-info-icon">⚧️</span>
+            <div>
+                <small>Gender</small>
+                <p id="profile-gender">Loading...</p>
+            </div>
+        </div>
+
+        <div class="profile-info-item">
+            <span class="profile-info-icon">📱</span>
+            <div>
+                <small>Mobile Number</small>
+                <p id="profile-phone">Loading...</p>
+            </div>
+        </div>
+
+        <div class="profile-info-item">
+            <span class="profile-info-icon">📍</span>
+            <div>
+                <small>Address</small>
+                <p id="profile-address">Loading...</p>
+            </div>
+        </div>
+
+    </div> 
+
+             <button type="button" id="edit-profile-btn">
+                 Edit My Profile
+            </button>
+
+            <div id="edit-profile-form" style="display: none; margin-top: 20px;">
+
+                <h3>Edit Personal Information</h3>
+
+                <form id="profile-update-form">
+
+                    <label>Full Name</label>
+                    <input type="text" id="edit-name" required>
+
+                    <label>Age</label>
+                    <input type="number" id="edit-age" min="1" max="120">
+
+                   <label>Gender</label>
+                   <select id="edit-gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label>Mobile Number</label>
+                    <input type="tel" id="edit-phone" required>
+
+                    <label>Address</label>
+                    <textarea id="edit-address" rows="3"></textarea>
+
+                    <button type="submit">Save Changes</button>
+
+                    <button type="button" id="cancel-edit-btn">
+                         Cancel
+                    </button>
+
+                    <p id="profile-update-message"></p>
+
+                </form>
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+<script>
+async function loadPatientProfile() {
+    try {
+        const response = await fetch("/api/me");
+
+        if (!response.ok) {
+            window.location.href = "patient-login.html";
+            return;
+        }
+
+        const user = await response.json();
+
+        if (user.role !== "Patient") {
+            window.location.href = "patient-login.html";
+            return;
+        }
+
+        
+         document.getElementById("patient-name").textContent =
+            user.full_name || "Patient";
+
+        document.getElementById("profile-name").textContent =
+            user.full_name || "N/A";
+
+        document.getElementById("profile-id").textContent =
+            user.patient_id || "N/A";
+
+        document.getElementById("profile-age").textContent =
+            user.age ?? "Not provided";
+
+        document.getElementById("profile-gender").textContent =
+            user.gender || "Not provided";
+
+        document.getElementById("profile-phone").textContent =
+            user.phone || "Not provided";
+
+        document.getElementById("profile-address").textContent =
+            user.address || "Not provided";
+
+
+    } catch (error) {
+        console.error("Patient profile loading error:", error);
+    }
+}
+
+// Load Patient Appointments
+async function loadPatientAppointments() {
+    const tbody = document.getElementById("patient-appointments-list");
+    const message = document.getElementById("patient-appointments-message");
+
+    try {
+        const response = await fetch("/api/patient/my-appointments");
+        const appointments = await response.json();
+
+        if (!response.ok) {
+            message.textContent = appointments.message || "Unable to load appointments.";
+            message.style.color = "red";
+            return;
+        }
+
+        tbody.innerHTML = "";
+
+        if (appointments.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 5;
+            cell.textContent = "No appointments found.";
+            row.appendChild(cell);
+            tbody.appendChild(row);
+            return;
+        }
+
+        appointments.forEach(function (appointment) {
+            const row = document.createElement("tr");
+
+            const values = [
+                appointment.doctor_name || "N/A",
+                appointment.appointment_date || "N/A",
+                appointment.appointment_time || "N/A",
+                appointment.reason || "—",
+                appointment.status || "Booked"
+            ];
+
+            
+            values.forEach(function (value, index) {
+                const cell = document.createElement("td");
+
+                if (index === 4) {
+                    const badge = document.createElement("span");
+                    const status = String(value).toLowerCase();
+
+                    badge.className = "status-badge status-" + status;
+                    badge.textContent = value;
+
+                    cell.appendChild(badge);
+                } else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+            });
+
+    } catch (error) {
+        message.textContent = "Unable to connect to server.";
+        message.style.color = "red";
+        console.error("Patient appointments loading error:", error);
+    }
+}
+
+
+// Load Patient Prescriptions
+async function loadPatientPrescriptions() {
+
+    const container = document.getElementById("patient-prescriptions-list");
+
+    if (!container) return;
+
+    try {
+        const response = await fetch("/api/patient/my-prescriptions");
+        const prescriptions = await response.json();
+
+        if (!response.ok) {
+            container.textContent = prescriptions.message || "Unable to load prescriptions.";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        if (prescriptions.length === 0) {
+            container.textContent = "No prescriptions found.";
+            return;
+        }
+
+        prescriptions.forEach(function (prescription) {
+
+            const card = document.createElement("div");
+            card.style.border = "1px solid #ddd";
+            card.style.padding = "15px";
+            card.style.marginBottom = "15px";
+            card.style.borderRadius = "8px";
+
+            const doctor = document.createElement("p");
+            doctor.textContent = "Doctor: " + prescription.doctor_name;
+
+            const date = document.createElement("p");
+            date.textContent = "Appointment Date: " + prescription.appointment_date;
+
+            const diagnosis = document.createElement("p");
+            diagnosis.textContent = "Diagnosis: " + (prescription.diagnosis || "Not provided");
+
+            const medicines = document.createElement("p");
+            medicines.textContent = "Medicines: " + prescription.medicines;
+
+            const instructions = document.createElement("p");
+            instructions.textContent = "Instructions: " + (prescription.instructions || "No additional instructions");
+
+            card.appendChild(doctor);
+            card.appendChild(date);
+            card.appendChild(diagnosis);
+            card.appendChild(medicines);
+            card.appendChild(instructions);
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+        container.textContent = "Unable to connect to server.";
+        console.error("Patient prescriptions loading error:", error);
+    }
+}
+
+
+// Load Patient Bills
+async function loadPatientBills() {
+    const billsList = document.getElementById("patient-bills-list");
+    const billsMessage = document.getElementById("patient-bills-message");
+
+    try {
+        const response = await fetch("/api/bills");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to load bills");
+        }
+
+        const bills = data.bills || [];
+
+        billsList.innerHTML = "";
+
+        if (bills.length === 0) {
+            billsList.innerHTML = `
+                <tr>
+                    <td colspan="7">No bills found.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        bills.forEach(bill => {
+            const row = document.createElement("tr");
+
+            const values = [
+                bill.bill_number,
+                bill.bill_date
+                    ? new Date(bill.bill_date).toLocaleDateString()
+                    : "-",
+                "৳" + Number(bill.total_amount).toFixed(2),
+                "৳" + Number(bill.paid_amount).toFixed(2),
+                "৳" + Number(bill.due_amount).toFixed(2),
+                bill.status
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 5) {
+                    const badge = document.createElement("span");
+                    const status = String(value).toLowerCase();
+
+                    badge.className = "status-badge status-" + status;
+                    badge.textContent = value;
+
+                    cell.appendChild(badge);
+                }else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            // Print Invoice Button
+            const actionCell = document.createElement("td");
+            const printButton = document.createElement("button");
+
+            printButton.textContent = "Print Invoice";
+
+            printButton.addEventListener("click", function () {
+                printPatientInvoice(bill);
+            });
+
+            actionCell.appendChild(printButton);
+            row.appendChild(actionCell);
+
+            billsList.appendChild(row);
+        });
+
+    } catch (error) {
+        billsList.innerHTML = `
+            <tr>
+                <td colspan="7">Unable to load bills.</td>
+            </tr>
+        `;
+        billsMessage.textContent = error.message;
+    }
+}
+
+
+// Print Patient Invoice
+function printPatientInvoice(bill) {
+
+    const invoiceWindow = window.open("", "_blank");
+
+    if (!invoiceWindow) {
+        alert("Please allow pop-ups to print the invoice.");
+        return;
+    }
+
+    const billDate = bill.bill_date
+        ? new Date(bill.bill_date).toLocaleDateString()
+        : "-";
+
+    invoiceWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Invoice - ${bill.bill_number}</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 30px;
+                    color: #222;
+                }
+
+                .invoice {
+                    max-width: 700px;
+                    margin: auto;
+                    border: 1px solid #ddd;
+                    padding: 30px;
+                }
+
+                h1, h2 {
+                    text-align: center;
+                }
+
+                .details {
+                    margin: 25px 0;
+                    line-height: 1.8;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 20px;
+                }
+
+                th, td {
+                    border: 1px solid #ddd;
+                    padding: 12px;
+                    text-align: left;
+                }
+
+                .total {
+                    font-weight: bold;
+                }
+
+                .footer {
+                    text-align: center;
+                    margin-top: 35px;
+                }
+
+                @media print {
+                    button {
+                        display: none;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+            <div class="invoice">
+
+                <h1>Lifebridge Hospital</h1>
+                <h2>Payment Invoice</h2>
+
+                <div class="details">
+                    <p><strong>Invoice Number:</strong> ${bill.bill_number}</p>
+                    <p><strong>Bill Date:</strong> ${billDate}</p>
+                    <p><strong>Patient Name:</strong> ${bill.patient_name}</p>
+                    <p><strong>Doctor:</strong> ${bill.doctor_name || "-"}</p>
+                    <p><strong>Description:</strong> ${bill.description || "-"}</p>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+
+                    <tr>
+                        <td>Total Amount</td>
+                        <td>৳${Number(bill.total_amount).toFixed(2)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Discount</td>
+                        <td>৳${Number(bill.discount_amount).toFixed(2)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Paid Amount</td>
+                        <td>৳${Number(bill.paid_amount).toFixed(2)}</td>
+                    </tr>
+
+                    <tr class="total">
+                        <td>Due Amount</td>
+                        <td>৳${Number(bill.due_amount).toFixed(2)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Status</td>
+                        <td>${bill.status}</td>
+                    </tr>
+                </table>
+
+                <div class="footer">
+                    <p>Your Health, Our Priority</p>
+                    <p>Thank you for choosing Lifebridge Hospital.</p>
+                    <button onclick="window.print()">Print Invoice</button>
+                </div>
+
+            </div>
+        </body>
+        </html>
+    `);
+
+    invoiceWindow.document.close();
+}
+
+// Load Patient Payment History
+async function loadPatientPaymentHistory() {
+    const paymentList = document.getElementById("patient-payment-history-list");
+    const paymentMessage = document.getElementById("patient-payment-history-message");
+
+    try {
+        const response = await fetch("/api/payments");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to load payment history");
+        }
+
+        const payments = data.payments || [];
+
+        paymentList.innerHTML = "";
+
+        if (payments.length === 0) {
+            paymentList.innerHTML = `
+                <tr>
+                    <td colspan="5">No payment history found.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        payments.forEach(payment => {
+            const row = document.createElement("tr");
+
+            const values = [
+                payment.payment_date
+                    ? new Date(payment.payment_date).toLocaleDateString()
+                    : "-",
+                payment.bill_number || "-",
+                "৳" + Number(payment.amount).toFixed(2),
+                payment.payment_method || "-",
+                payment.reference_number || "-"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            paymentList.appendChild(row);
+        });
+
+    } catch (error) {
+        paymentList.innerHTML = `
+            <tr>
+                <td colspan="5">Unable to load payment history.</td>
+            </tr>
+        `;
+        paymentMessage.textContent = error.message;
+    }
+}
+
+loadPatientProfile();
+loadPatientAppointments();
+loadPatientPrescriptions();
+loadPatientBills();
+loadPatientPaymentHistory();
+
+// Patient Logout
+document.getElementById("logout-btn").addEventListener("click", async function () {
+
+    try {
+        const response = await fetch("/api/logout", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("You have been logged out successfully.");
+            window.location.href = "patient-login.html";
+        } else {
+            alert(result.message || "Logout failed.");
+        }
+
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to logout. Please try again.");
+    }
+
+});
+// Edit Profile Button
+document.getElementById("edit-profile-btn").addEventListener("click", function () {
+    document.getElementById("edit-profile-form").style.display = "block";
+
+    document.getElementById("edit-name").value =
+        document.getElementById("profile-name").textContent;
+
+    document.getElementById("edit-age").value =
+        document.getElementById("profile-age").textContent === "Not provided"
+        ? "" : document.getElementById("profile-age").textContent;
+
+    document.getElementById("edit-gender").value =
+        document.getElementById("profile-gender").textContent === "Not provided"
+        ? "" : document.getElementById("profile-gender").textContent;
+
+    document.getElementById("edit-phone").value =
+        document.getElementById("profile-phone").textContent;
+
+    document.getElementById("edit-address").value =
+        document.getElementById("profile-address").textContent === "Not provided"
+        ? "" : document.getElementById("profile-address").textContent;
+});
+
+
+// Cancel Edit
+document.getElementById("cancel-edit-btn").addEventListener("click", function () {
+    document.getElementById("edit-profile-form").style.display = "none";
+});
+
+
+// Save Profile Changes
+document.getElementById("profile-update-form").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById("profile-update-message");
+
+    const data = {
+        name: document.getElementById("edit-name").value.trim(),
+        age: document.getElementById("edit-age").value,
+        gender: document.getElementById("edit-gender").value,
+        phone: document.getElementById("edit-phone").value.trim(),
+        address: document.getElementById("edit-address").value.trim()
+    };
+
+    message.style.color = "blue";
+    message.textContent = "Saving changes...";
+
+    try {
+        const response = await fetch("/api/patient/profile", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.style.color = "green";
+            message.textContent = result.message;
+
+            await loadPatientProfile();
+
+            document.getElementById("edit-profile-form").style.display = "none";
+
+        } else {
+            message.style.color = "red";
+            message.textContent = result.message || "Profile update failed.";
+        }
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect to server.";
+        console.error("Profile update error:", error);
+    }
+});
+
+
+// Load Doctors and Departments for Patient Booking
+let bookingDoctors = [];
+
+async function loadBookingDoctors() {
+    const departmentSelect = document.getElementById("booking-department");
+    const doctorSelect = document.getElementById("booking-doctor");
+
+    try {
+        const response = await fetch("/api/public/doctors");
+
+        if (!response.ok) {
+            throw new Error("Unable to load doctors");
+        }
+
+        bookingDoctors = await response.json();
+
+        // Load Unique Departments
+        const departments = [
+            "Cardiology",
+            "General Medicine",
+            "Pediatrics",
+            "Orthopaedics",
+            "Obstetrics",
+            "Critical Care"
+        ];
+ 
+        departmentSelect.innerHTML =
+            '<option value="">Choose Department</option>';
+
+        departments.forEach(department => {
+            const option = document.createElement("option");
+            option.value = department;
+            option.textContent = department;
+            departmentSelect.appendChild(option);
+        });
+
+        // Reset Doctor Dropdown
+        doctorSelect.innerHTML =
+            '<option value="">Choose Doctor</option>';
+
+    } catch (error) {
+        console.error("Doctor loading error:", error);
+    }
+}
+
+
+// Load Doctors According to Selected Department
+document.getElementById("booking-department").addEventListener("change", function () {
+
+    const selectedDepartment = this.value;
+    const doctorSelect = document.getElementById("booking-doctor");
+
+    doctorSelect.innerHTML =
+        '<option value="">Choose Doctor</option>';
+
+    const filteredDoctors = bookingDoctors.filter(doctor =>
+        doctor.specialization === selectedDepartment
+    );
+
+    filteredDoctors.forEach(doctor => {
+        const option = document.createElement("option");
+
+        option.value = doctor.id;
+        option.textContent = doctor.name;
+
+        doctorSelect.appendChild(option);
+    });
+});
+
+
+// Load Doctor Data
+loadBookingDoctors();
+
+// Open Booking Section
+document.getElementById("book-appointment-card").addEventListener("click", function () {
+
+    document.getElementById("profile-section").style.display = "none";
+
+    document.getElementById("booking-section").style.display = "block";
+
+});
+
+// Submit Patient Appointment
+document.getElementById("patient-booking-form").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById("booking-message");
+
+    const data = {
+        department: document.getElementById("booking-department").value,
+        doctor_id: document.getElementById("booking-doctor").value,
+        appointment_date: document.getElementById("booking-date").value,
+        appointment_time: document.getElementById("booking-time").value,
+        reason: document.getElementById("booking-reason").value.trim()
+    };
+
+    message.style.color = "blue";
+    message.textContent = "Booking your appointment...";
+
+    try {
+        const response = await fetch("/api/patient/book-appointment", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.style.color = "green";
+            message.textContent = result.message;
+
+            document.getElementById("patient-booking-form").reset();
+
+            document.getElementById("booking-doctor").innerHTML =
+                '<option value="">Choose Doctor</option>';
+
+        } else {
+            message.style.color = "red";
+            message.textContent = result.message || "Appointment booking failed.";
+        }
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect to server.";
+        console.error("Appointment booking error:", error);
+    }
+});
+
+
+</script>
+</body>
+</html>
+

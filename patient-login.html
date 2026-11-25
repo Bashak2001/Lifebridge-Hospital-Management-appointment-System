@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal | Lifebridge Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f4f7, #f5f8fc);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #123b5d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 23px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 38px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+        }
+
+        .login-card h1 {
+            color: #123b5d;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce3;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #168b91;
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            color: #168b91;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 22px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #168b91;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #11747a;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #168b91;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 27px 22px;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Lifebridge Hospital</h2>
+        <a href="home.html">Back to Home</a>
+    </header>
+
+    <main class="main">
+        <div class="login-card">
+
+            <h1>Patient Portal</h1>
+            <p class="subtitle">
+                Your Health, Our Priority
+            </p>
+
+            <form id="patient-login-form">
+
+                <label for="mobile">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="username"
+                    placeholder="Enter your mobile number"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <a href="#" class="forgot">Forgot Password?</a>
+
+                <button type="submit">Login</button>
+                <p id="login-message"></p>
+
+            </form>
+
+            <p class="register">
+                Don't have an account?
+                <a href="patient-register.html">Register Now</a>
+            </p>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Lifebridge Hospital. All Rights Reserved.
+    </footer>
+
+
+<script>
+document.getElementById("patient-login-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const mobile = document.getElementById("mobile").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("login-message");
+
+    message.style.color = "blue";
+    message.textContent = "Logging in...";
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: mobile,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.user && result.user.role === "Patient") {
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+
+            window.location.href = "patient-dashboard.html";
+
+        } else {
+            message.style.color = "red";
+            message.textContent = result.message || "Patient login failed.";
+        }
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect to server.";
+        console.error("Patient login error:", error);
+    }
+});
+</script>
+</body>
+</html>
+
+
+</body>
+</html>

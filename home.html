@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Lifebridge Hospital</div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="doctors.html">Our Doctors</a>
+            <a href="departments.html">Departments & Services</a>
+             <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a href="#appointment" class="nav-button">
+            Book Appointment
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your Health, Our Priority</h1>
+
+            <p>
+                Quality healthcare, experienced doctors
+                and compassionate care for everyone.
+            </p>
+
+            <a href="#appointment" class="primary-button">
+                Request an Appointment
+            </a>
+        </div>
+    </section>
+
+    <!-- How Your Visit Works -->
+    <section id="how-it-works" class="section">
+        <h2>How Your Visit Works</h2>
+        <p class="section-description">
+            Three simple steps to get started with your healthcare.
+        </p>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+                <h3>Step 1</h3>
+                <h4>Request Your Appointment</h4>
+                <p>
+                    Fill out the form with your name,
+                    phone number and preferred doctor.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h3>Step 2</h3>
+                <h4>Get a Confirmation Call</h4>
+                <p>
+                    Our reception team will call you
+                    to confirm the exact appointment time.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <h3>Step 3</h3>
+                <h4>Visit & Register</h4>
+                <p>
+                    Bring your ID and any previous
+                    medical reports when you visit.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Our Doctors -->
+    <section id="doctors" class="section">
+        <h2>Our Doctors</h2>
+        <p class="section-description">
+            Meet our experienced medical professionals.
+        </p>
+
+        <div id="doctor-container" class="doctors-container">
+            Loading doctors...
+        </div>
+    </section>
+
+    <!-- Available Today -->
+    <section id="available-today" class="section">
+         <h2>Available Today</h2>
+
+         <p class="section-description">
+            Doctors who are on duty today.
+         </p>
+
+        <div id="available-doctors-container"
+             class="doctors-container">
+             Loading available doctors...
+        </div>
+    </section>
+
+    <!-- Departments -->
+    <section id="departments" class="section">
+        <h2>Our Departments</h2>
+        <p class="section-description">
+            Explore our medical departments.
+        </p>
+
+        
+     <div class="departments-container">
+
+     <div class="department-card">
+         <img src="cardiology.jpg" alt="Cardiology">
+         <h3>Cardiology</h3>
+    </div>
+
+    <div class="department-card">
+        <img src="general.jpg" alt="General">
+        <h3>General</h3>
+    </div>
+
+    <div class="department-card">
+        <img src="pediatrics.jpg" alt="Pediatrics">
+        <h3>Pediatrics</h3>
+    </div>
+
+    <div class="department-card">
+        <img src="orthopaedics.jpg" alt="Orthopaedics">
+        <h3>Orthopaedics</h3>
+    </div>
+
+    <div class="department-card">
+        <img src="obstetrics.jpg" alt="Obstetrics">
+        <h3>Obstetrics</h3>
+    </div>
+
+    <div class="department-card">
+        <img src="critical-care.jpg" alt="Critical Care">
+        <h3>Critical Care</h3>
+    </div>
+
+    </div>
+
+    </section>
+
+    <!-- Appointment Request -->
+    <section id="appointment" class="section">
+        <h2>Request an Appointment</h2>
+        <p class="section-description">
+            Submit your details. Our reception team will contact you.
+        </p>
+
+        <form id="appointment-request-form">
+
+            <input
+                type="text"
+                id="patient-name"
+                placeholder="Your Full Name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="patient-phone"
+                placeholder="Your Phone Number"
+                required
+            >
+
+            <select id="preferred-doctor" required>
+                <option value="">Select Preferred Doctor</option>
+            </select>
+
+            <input
+                type="date"
+                id="preferred-date"
+                required
+            >
+
+            <button type="submit">
+                Submit Request
+            </button>
+
+            <p id="request-message"></p>
+
+        </form>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact">
+        <h2>Contact Us</h2>
+        <p>We are here to care for you.</p>
+        <p>Hospital Management System</p>
+        <p>&copy; 2026 All Rights Reserved.</p>
+    </footer>
+    <script src="home.js"></script>
+
+
+<!-- Lifebridge Hospital AI Chat Assistant -->
+<div class="ai-chat-widget">
+
+    <button id="ai-chat-toggle" class="ai-chat-toggle">
+        💬
+    </button>
+
+    <div id="ai-chat-window" class="ai-chat-window">
+
+        <div class="ai-chat-header">
+            <div>
+                <h3>Lifebridge Hospital Assistant</h3>
+                <span>How can we help you?</span>
+            </div>
+
+            <button id="ai-chat-close">×</button>
+        </div>
+
+        <div id="ai-chat-messages" class="ai-chat-messages">
+            <div class="ai-message bot-message">
+                Hello! Welcome to Lifebridge Hospital.
+
+               I'm your virtual assistant. I can help you with basic information about our doctors, departments, appointments, and hospital location.
+
+               How may I assist you today?
+            </div>
+        </div>
+
+        <form id="ai-chat-form" class="ai-chat-form">
+            <input
+                type="text"
+                id="ai-chat-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
